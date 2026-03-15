@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý Biểu ghi - Thư Viện Trung Tâm</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background: #f8fafc;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      /* NAVBAR & BREADCRUMB (Đồng nhất) */
+      .navbar {
+        padding: 15px 0;
+        border-bottom: 1px solid #e2e8f0;
+        background: white;
+      }
+      .navbar-brand {
+        font-weight: 700;
+        font-size: 20px;
+        color: #0f172a !important;
+        letter-spacing: -0.5px;
+      }
+      .nav-link {
+        font-weight: 500;
+        color: #475569 !important;
+        font-size: 0.95rem;
+      }
+      .nav-link:hover,
+      .nav-link.active {
+        color: #2563eb !important;
+      }
+
+      .breadcrumb-custom {
+        background: white;
+        padding: 12px 0;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.85rem;
+      }
+      .breadcrumb-custom a {
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .breadcrumb-custom span {
+        color: #64748b;
+        margin: 0 8px;
+      }
+
+      /* SIDEBAR ADMIN */
+      .admin-nav {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        padding: 15px 0;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        position: sticky;
+        top: 90px;
+      }
+      .admin-nav .nav-link {
+        color: #475569 !important;
+        border-radius: 0;
+        padding: 12px 20px !important;
+        border-left: 3px solid transparent;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        transition: all 0.2s;
+      }
+      .admin-nav .nav-link:hover {
+        background: #f8fafc;
+        color: #2563eb !important;
+      }
+      .admin-nav .nav-link.active {
+        background: #eff6ff;
+        color: #2563eb !important;
+        border-left-color: #2563eb;
+        font-weight: 600;
+      }
+      .menu-label {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        color: #94a3b8;
+        font-weight: 700;
+        margin: 15px 0 5px 20px;
+        letter-spacing: 0.5px;
+      }
+
+      /* CARD NỘI DUNG CHÍNH */
+      .content-card {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        padding: 25px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        margin-bottom: 24px;
+      }
+      .card-title-custom {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 0;
+      }
+
+      /* THANH TÌM KIẾM & LỌC */
+      .filter-toolbar {
+        background: #f8fafc;
+        border-radius: 8px;
+        padding: 15px;
+        border: 1px solid #e2e8f0;
+        margin-bottom: 20px;
+      }
+
+      /* BẢNG QUẢN LÝ SÁCH */
+      .custom-table th {
+        background: #f8fafc;
+        color: #64748b;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        font-weight: 600;
+        border-bottom: 2px solid #e2e8f0;
+        padding: 12px 15px;
+      }
+      .custom-table td {
+        vertical-align: middle;
+        color: #1e293b;
+        font-size: 0.95rem;
+        border-bottom: 1px solid #f1f5f9;
+        padding: 15px;
+      }
+      .custom-table tbody tr:hover {
+        background-color: #f8fafc;
+      }
+
+      .book-mini-cover {
+        width: 50px;
+        height: 70px;
+        object-fit: cover;
+        border-radius: 4px;
+        border: 1px solid #e2e8f0;
+        flex-shrink: 0;
+      }
+      .book-title-cell {
+        font-weight: 600;
+        color: #2563eb;
+        text-decoration: none;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .book-title-cell:hover {
+        text-decoration: underline;
+      }
+      .call-number {
+        font-family: monospace;
+        background: #f1f5f9;
+        padding: 2px 6px;
+        border-radius: 4px;
+        border: 1px solid #cbd5e1;
+        font-size: 0.85rem;
+      }
+
+      /* NÚT THAO TÁC TRONG BẢNG */
+      .action-btn {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        margin: 0 2px;
+      }
+
+      /* PHÂN TRANG */
+      .pagination .page-link {
+        color: #475569;
+        border: 1px solid #e2e8f0;
+        margin: 0 3px;
+        border-radius: 6px;
+      }
+      .pagination .page-item.active .page-link {
+        background-color: #2563eb;
+        border-color: #2563eb;
+        color: white;
+      }
+
+      footer {
+        background: #1e293b;
+        color: #cbd5e1;
+        padding: 40px 0;
+        margin-top: auto;
+      }
+      .toast-container {
+        position: fixed;
+        top: 80px;
+        right: 20px;
+        z-index: 1060;
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg sticky-top shadow-sm">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+          <i class="fa-solid fa-building-columns text-primary me-2 fs-4"></i>
+          <div>
+            <div class="lh-1">Thư Viện Trung Tâm</div>
+            <div
+              style="
+                font-size: 0.65rem;
+                color: #64748b;
+                font-weight: 500;
+                letter-spacing: 0.5px;
+                margin-top: 4px;
+              "
+            >
+              PHÂN HỆ QUẢN TRỊ (ADMIN)
+            </div>
+          </div>
+        </a>
+
+        <div class="collapse navbar-collapse" id="nav">
+          <div class="dropdown ms-auto mt-3 mt-lg-0">
+            <button
+              class="btn btn-light dropdown-toggle rounded-3 px-3 border shadow-sm fw-medium d-flex align-items-center"
+              data-bs-toggle="dropdown"
+            >
+              <img
+                src="https://ui-avatars.com/api/?name=Thủ+Thư&background=e0e7ff&color=3730a3"
+                class="rounded-circle me-2"
+                width="24"
+                height="24"
+                alt="Avatar"
+              />
+              Thủ thư Lầu 2
+            </button>
+            <ul
+              class="dropdown-menu dropdown-menu-end shadow border-0 mt-2 rounded-3"
+            >
+              <li>
+                <a class="dropdown-item py-2" href="admin-dashboard.html"
+                  ><i class="fa-solid fa-gauge me-2 text-muted"></i>Bảng điều
+                  khiển</a
+                >
+              </li>
+              <li><hr class="dropdown-divider" /></li>
+              <li>
+                <a class="dropdown-item py-2 text-danger" href="index.html"
+                  ><i class="fa-solid fa-arrow-right-from-bracket me-2"></i>Đăng
+                  xuất</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="breadcrumb-custom mb-4">
+      <div class="container">
+        <a href="admin-dashboard.html"
+          ><i class="fa-solid fa-gauge me-1"></i> Quản trị</a
+        >
+        <span>/</span>
+        <span class="text-dark fw-medium">Quản lý biểu ghi tài liệu</span>
+      </div>
+    </div>
+
+    <div class="container mb-5">
+      <div class="row">
+        <div class="col-lg-3 mb-4">
+          <div class="admin-nav nav flex-column nav-pills" id="v-pills-tab">
+            <div class="menu-label">Tổng quan</div>
+            <a href="admin-dashboard.html" class="nav-link">
+              <i class="fa-solid fa-chart-pie me-3 w-15px text-center"></i>
+              Dashboard
+            </a>
+
+            <div class="menu-label">Lưu hành</div>
+            <a href="reservation.html" class="nav-link">
+              <i class="fa-solid fa-bell me-3 w-15px text-center"></i> Yêu cầu
+              mượn
+              <span class="badge bg-danger rounded-pill ms-auto">5</span>
+            </a>
+            <a href="borrow-book.html" class="nav-link">
+              <i
+                class="fa-solid fa-right-from-bracket me-3 w-15px text-center"
+              ></i>
+              Mượn tài liệu
+            </a>
+            <a href="return-book.html" class="nav-link">
+              <i
+                class="fa-solid fa-right-to-bracket me-3 w-15px text-center"
+              ></i>
+              Trả tài liệu
+            </a>
+
+            <div class="menu-label">Danh mục sách</div>
+            <a href="manage-book.html" class="nav-link active">
+              <i class="fa-solid fa-book me-3 w-15px text-center"></i> Quản lý
+              Biểu ghi
+            </a>
+            <a href="add-book.html" class="nav-link">
+              <i class="fa-solid fa-plus me-3 w-15px text-center"></i> Nhập sách
+              mới
+            </a>
+
+            <div class="menu-label">Hệ thống</div>
+            <a href="manage-user.html" class="nav-link">
+              <i class="fa-solid fa-users me-3 w-15px text-center"></i> Quản lý
+              Bạn đọc
+            </a>
+            <a href="report.html" class="nav-link">
+              <i class="fa-solid fa-chart-line me-3 w-15px text-center"></i> Báo
+              cáo thống kê
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-9">
+          <div class="content-card">
+            <div
+              class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4"
+            >
+              <h3 class="card-title-custom">
+                <i class="fa-solid fa-book-bookmark text-primary me-2"></i>Danh
+                sách Tài liệu
+              </h3>
+              <a
+                href="add-book.html"
+                class="btn btn-primary fw-medium shadow-sm"
+              >
+                <i class="fa-solid fa-plus me-2"></i>Thêm Biểu ghi mới
+              </a>
+            </div>
+
+            <div class="filter-toolbar">
+              <form class="row g-2 align-items-center">
+                <div class="col-md-5">
+                  <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0"
+                      ><i class="fa-solid fa-search text-muted"></i
+                    ></span>
+                    <input
+                      type="text"
+                      class="form-control border-start-0 ps-0 shadow-none"
+                      placeholder="Tìm nhan đề, tác giả, ISBN..."
+                    />
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <select class="form-select shadow-none text-secondary">
+                    <option value="">-- Kho lưu trữ --</option>
+                    <option value="1">Kho Mượn Đọc Lầu 2</option>
+                    <option value="2">Phòng Tham Khảo Lầu 1</option>
+                    <option value="3">Kho Luận Văn</option>
+                  </select>
+                </div>
+                <div class="col-md-2">
+                  <select class="form-select shadow-none text-secondary">
+                    <option value="">-- Ngôn ngữ --</option>
+                    <option value="vi">Tiếng Việt</option>
+                    <option value="en">Tiếng Anh</option>
+                  </select>
+                </div>
+                <div class="col-md-2">
+                  <button type="button" class="btn btn-dark w-100 fw-medium">
+                    Lọc dữ liệu
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div class="table-responsive mb-3">
+              <table class="table custom-table mb-0">
+                <thead>
+                  <tr>
+                    <th style="width: 45%">Thông tin biểu ghi</th>
+                    <th>Phân loại (DDC)</th>
+                    <th class="text-center">Số bản (Items)</th>
+                    <th class="text-center">Trạng thái</th>
+                    <th class="text-end">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="d-flex">
+                        <img
+                          src="https://images-na.ssl-images-amazon.com/images/I/71HMyqG6MRL.jpg"
+                          class="book-mini-cover me-3"
+                          alt="Cover"
+                        />
+                        <div>
+                          <a
+                            href="#"
+                            class="book-title-cell"
+                            title="Computer Networking: A Top-Down Approach"
+                            >Computer Networking: A Top-Down Approach</a
+                          >
+                          <div class="text-muted small mt-1">
+                            <i class="fa-solid fa-pen-nib me-1"></i>James F.
+                            Kurose
+                          </div>
+                          <div class="text-muted small">
+                            <i class="fa-solid fa-barcode me-1"></i>ISBN:
+                            9780136681557
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="call-number">004.6 KUR 2021</span></td>
+                    <td class="text-center">
+                      <div class="fw-bold text-dark">3</div>
+                      <div class="text-success small">(3 Sẵn sàng)</div>
+                    </td>
+                    <td class="text-center">
+                      <span class="badge bg-success-subtle text-success"
+                        >Hiển thị OPAC</span
+                      >
+                    </td>
+                    <td class="text-end text-nowrap">
+                      <a
+                        href="#"
+                        class="btn btn-light border action-btn text-primary"
+                        title="Quản lý bản in (Items)"
+                        ><i class="fa-solid fa-layer-group"></i
+                      ></a>
+                      <a
+                        href="edit-book.html"
+                        class="btn btn-light border action-btn text-warning"
+                        title="Sửa biểu ghi"
+                        ><i class="fa-solid fa-pen"></i
+                      ></a>
+                      <button
+                        class="btn btn-light border action-btn text-danger"
+                        title="Xóa biểu ghi"
+                        onclick="xoaSach(this)"
+                      >
+                        <i class="fa-solid fa-trash"></i>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <div class="d-flex">
+                        <img
+                          src="https://images-na.ssl-images-amazon.com/images/I/81OthjkJBuL.jpg"
+                          class="book-mini-cover me-3"
+                          alt="Cover"
+                        />
+                        <div>
+                          <a
+                            href="#"
+                            class="book-title-cell"
+                            title="Database System Concepts"
+                            >Database System Concepts (7th Ed)</a
+                          >
+                          <div class="text-muted small mt-1">
+                            <i class="fa-solid fa-pen-nib me-1"></i>Abraham
+                            Silberschatz
+                          </div>
+                          <div class="text-muted small">
+                            <i class="fa-solid fa-barcode me-1"></i>ISBN:
+                            9780078022159
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="call-number">005.74 SIL 2019</span></td>
+                    <td class="text-center">
+                      <div class="fw-bold text-dark">5</div>
+                      <div class="text-warning small">(2 Sẵn sàng)</div>
+                    </td>
+                    <td class="text-center">
+                      <span class="badge bg-success-subtle text-success"
+                        >Hiển thị OPAC</span
+                      >
+                    </td>
+                    <td class="text-end text-nowrap">
+                      <a
+                        href="#"
+                        class="btn btn-light border action-btn text-primary"
+                        title="Quản lý bản in (Items)"
+                        ><i class="fa-solid fa-layer-group"></i
+                      ></a>
+                      <a
+                        href="edit-book.html"
+                        class="btn btn-light border action-btn text-warning"
+                        title="Sửa biểu ghi"
+                        ><i class="fa-solid fa-pen"></i
+                      ></a>
+                      <button
+                        class="btn btn-light border action-btn text-danger"
+                        title="Xóa biểu ghi"
+                        onclick="xoaSach(this)"
+                      >
+                        <i class="fa-solid fa-trash"></i>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <div class="d-flex">
+                        <img
+                          src="https://images-na.ssl-images-amazon.com/images/I/61a7sJwL4EL.jpg"
+                          class="book-mini-cover me-3"
+                          alt="Cover"
+                        />
+                        <div>
+                          <a
+                            href="#"
+                            class="book-title-cell"
+                            title="Tactics for TOEIC Listening and Reading Test"
+                            >Tactics for TOEIC Listening and Reading Test</a
+                          >
+                          <div class="text-muted small mt-1">
+                            <i class="fa-solid fa-pen-nib me-1"></i>Grant Trew
+                          </div>
+                          <div class="text-muted small">
+                            <i class="fa-solid fa-barcode me-1"></i>ISBN:
+                            9780194529532
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="call-number">428.0076 TRE</span></td>
+                    <td class="text-center">
+                      <div class="fw-bold text-dark">1</div>
+                      <div class="text-secondary small">(0 Sẵn sàng)</div>
+                    </td>
+                    <td class="text-center">
+                      <span class="badge bg-secondary-subtle text-secondary"
+                        >Đã ẩn</span
+                      >
+                    </td>
+                    <td class="text-end text-nowrap">
+                      <a
+                        href="#"
+                        class="btn btn-light border action-btn text-primary"
+                        title="Quản lý bản in (Items)"
+                        ><i class="fa-solid fa-layer-group"></i
+                      ></a>
+                      <a
+                        href="edit-book.html"
+                        class="btn btn-light border action-btn text-warning"
+                        title="Sửa biểu ghi"
+                        ><i class="fa-solid fa-pen"></i
+                      ></a>
+                      <button
+                        class="btn btn-light border action-btn text-danger"
+                        title="Xóa biểu ghi"
+                        onclick="xoaSach(this)"
+                      >
+                        <i class="fa-solid fa-trash"></i>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <div class="d-flex">
+                        <div
+                          class="bg-light d-flex align-items-center justify-content-center book-mini-cover text-secondary fs-4 me-3"
+                        >
+                          <i class="fa-solid fa-file-pdf"></i>
+                        </div>
+                        <div>
+                          <a
+                            href="#"
+                            class="book-title-cell"
+                            title="Nghiên cứu ứng dụng SDN"
+                            >Nghiên cứu ứng dụng SDN trong mạng doanh nghiệp</a
+                          >
+                          <div class="text-muted small mt-1">
+                            <i class="fa-solid fa-pen-nib me-1"></i>Nguyễn Trần
+                            Văn B
+                          </div>
+                          <div class="text-muted small">
+                            <i class="fa-solid fa-file-lines me-1"></i>Luận văn
+                            Thạc sĩ
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="call-number">LV.CS.2023.015</span></td>
+                    <td class="text-center">
+                      <div class="fw-bold text-dark">File số</div>
+                      <div class="text-info small">(PDF)</div>
+                    </td>
+                    <td class="text-center">
+                      <span class="badge bg-success-subtle text-success"
+                        >Hiển thị OPAC</span
+                      >
+                    </td>
+                    <td class="text-end text-nowrap">
+                      <a
+                        href="#"
+                        class="btn btn-light border action-btn text-primary"
+                        title="Quản lý File đính kèm"
+                        ><i class="fa-solid fa-cloud-arrow-up"></i
+                      ></a>
+                      <a
+                        href="edit-book.html"
+                        class="btn btn-light border action-btn text-warning"
+                        title="Sửa biểu ghi"
+                        ><i class="fa-solid fa-pen"></i
+                      ></a>
+                      <button
+                        class="btn btn-light border action-btn text-danger"
+                        title="Xóa biểu ghi"
+                        onclick="xoaSach(this)"
+                      >
+                        <i class="fa-solid fa-trash"></i>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div
+              class="d-flex justify-content-between align-items-center border-top pt-3 mt-3"
+            >
+              <span class="text-muted small"
+                >Hiển thị 1 - 4 trong tổng số 12,450 tài liệu</span
+              >
+              <nav aria-label="Page navigation">
+                <ul class="pagination pagination-sm mb-0">
+                  <li class="page-item disabled">
+                    <a class="page-link" href="#" tabindex="-1">Trang trước</a>
+                  </li>
+                  <li class="page-item active">
+                    <a class="page-link" href="#">1</a>
+                  </li>
+                  <li class="page-item"><a class="page-link" href="#">2</a></li>
+                  <li class="page-item"><a class="page-link" href="#">3</a></li>
+                  <li class="page-item">
+                    <a class="page-link" href="#">Trang sau</a>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <h5 class="text-white mb-3">
+              <i class="fa-solid fa-building-columns me-2"></i>Thư Viện Trung
+              Tâm
+            </h5>
+            <p class="small mb-1">
+              <i class="fa-solid fa-location-dot me-2 w-15px"></i> Khu II, ĐH
+              Cần Thơ, Đường 3/2, Cần Thơ
+            </p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <p class="small text-secondary mt-md-4 pt-md-3">
+              © 2026 Phân hệ Quản trị Thư viện.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast-container">
+      <div
+        id="toast"
+        class="toast align-items-center text-white border-0"
+        role="alert"
+        aria-live="assertive"
+        aria-atomic="true"
+      >
+        <div class="d-flex">
+          <div class="toast-body fw-medium" id="toast-msg"></div>
+          <button
+            type="button"
+            class="btn-close btn-close-white me-2 m-auto"
+            data-bs-dismiss="toast"
+          ></button> 
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      function showToast(msg, type = "success") {
+        let toastEl = document.getElementById("toast");
+        let toastMsg = document.getElementById("toast-msg");
+        toastMsg.innerHTML = msg;
+        toastEl.className = `toast align-items-center text-white border-0 bg-${type}`;
+        if (type === "warning")
+          toastEl.classList.replace("text-white", "text-dark");
+        let bsToast = new bootstrap.Toast(toastEl, { delay: 3000 });
+        bsToast.show();
+      }
+
+      function xoaSach(btn) {
+        if (
+          confirm(
+            "LƯU Ý: Việc xóa biểu ghi này sẽ xóa toàn bộ số bản in (Items) liên quan.\n\nBạn có chắc chắn muốn XÓA biểu ghi này khỏi hệ thống không?",
+          )
+        ) {
+          let row = btn.closest("tr");
+          row.remove();
+          showToast(
+            "<i class='fa-solid fa-trash-can me-2'></i>Đã xóa biểu ghi thành công!",
+            "success",
+          );
+        }
+      }
+    </script>
+  </body>
+</html>

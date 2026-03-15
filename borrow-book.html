@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mượn tài liệu - Thư Viện Trung Tâm</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background: #f8fafc;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      /* NAVBAR & BREADCRUMB */
+      .navbar { padding: 15px 0; border-bottom: 1px solid #e2e8f0; background: white;}
+      .navbar-brand { font-weight: 700; font-size: 20px; color: #0f172a !important; letter-spacing: -0.5px; }
+      
+      .breadcrumb-custom {
+        background: white;
+        padding: 12px 0;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.85rem;
+      }
+      .breadcrumb-custom a { color: #2563eb; text-decoration: none; font-weight: 500; }
+      .breadcrumb-custom span { color: #64748b; margin: 0 8px; }
+
+      /* SIDEBAR ADMIN */
+      .admin-nav {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        padding: 15px 0;
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        position: sticky;
+        top: 90px;
+      }
+      .admin-nav .nav-link {
+        color: #475569 !important;
+        border-radius: 0;
+        padding: 12px 20px !important;
+        border-left: 3px solid transparent;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        transition: all 0.2s;
+      }
+      .admin-nav .nav-link:hover { background: #f8fafc; color: #2563eb !important; }
+      .admin-nav .nav-link.active { background: #eff6ff; color: #2563eb !important; border-left-color: #2563eb; font-weight: 600; }
+      .menu-label { font-size: 0.75rem; text-transform: uppercase; color: #94a3b8; font-weight: 700; margin: 15px 0 5px 20px; }
+
+      /* CONTENT CARDS */
+      .content-card {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        padding: 25px;
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        margin-bottom: 24px;
+      }
+      .card-title-custom {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+      }
+      
+      /* QUÉT MÃ (SCANNER) */
+      .scan-box {
+        background: #f1f5f9;
+        border: 2px dashed #cbd5e1;
+        border-radius: 8px;
+        padding: 20px;
+        text-align: center;
+        transition: border-color 0.3s;
+      }
+      .scan-box.active { border-color: #3b82f6; background: #eff6ff; }
+      .scan-input {
+        font-size: 1.25rem;
+        font-weight: 700;
+        text-align: center;
+        letter-spacing: 2px;
+        padding: 12px;
+        margin-top: 15px;
+      }
+
+      /* INFO BẠN ĐỌC */
+      .reader-info-box {
+        display: flex;
+        align-items: center;
+        background: #f8fafc;
+        padding: 15px;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+      }
+      .reader-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: #e0e7ff;
+        color: #3730a3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-right: 15px;
+      }
+
+      /* TABLE SÁCH ĐANG QUÉT */
+      .table-checkout th { background: #f8fafc; color: #64748b; font-size: 0.85rem; text-transform: uppercase; border-bottom: 2px solid #e2e8f0; }
+      .table-checkout td { vertical-align: middle; border-bottom: 1px solid #f1f5f9; }
+
+      footer { background: #1e293b; color: #cbd5e1; padding: 40px 0; margin-top: auto; }
+      .toast-container { position: fixed; top: 80px; right: 20px; z-index: 1060; }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg sticky-top shadow-sm">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+          <i class="fa-solid fa-building-columns text-primary me-2 fs-4"></i>
+          <div>
+            <div class="lh-1">Thư Viện Trung Tâm</div>
+            <div style="font-size: 0.65rem; color: #64748b; font-weight: 500; letter-spacing: 0.5px; margin-top: 4px;">PHÂN HỆ QUẢN TRỊ (ADMIN)</div>
+          </div>
+        </a>
+
+        <div class="collapse navbar-collapse" id="nav">
+          <div class="dropdown ms-auto mt-3 mt-lg-0">
+            <button class="btn btn-light dropdown-toggle rounded-3 px-3 border shadow-sm fw-medium d-flex align-items-center" data-bs-toggle="dropdown">
+              <img src="https://ui-avatars.com/api/?name=Thủ+Thư&background=e0e7ff&color=3730a3" class="rounded-circle me-2" width="24" height="24" alt="Avatar" />
+              Thủ thư Lầu 2
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2 rounded-3">
+              <li><a class="dropdown-item py-2" href="admin-dashboard.html"><i class="fa-solid fa-gauge me-2 text-muted"></i>Bảng điều khiển</a></li>
+              <li><hr class="dropdown-divider" /></li>
+              <li><a class="dropdown-item py-2 text-danger" href="index.html"><i class="fa-solid fa-arrow-right-from-bracket me-2"></i>Đăng xuất</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="breadcrumb-custom mb-4">
+      <div class="container">
+        <a href="admin-dashboard.html"><i class="fa-solid fa-gauge me-1"></i> Quản trị</a>
+        <span>/</span>
+        <span class="text-dark fw-medium">Lưu hành tài liệu (Mượn sách)</span>
+      </div>
+    </div>
+
+    <div class="container mb-5">
+      <div class="row">
+        
+        <div class="col-lg-3 mb-4">
+          <div class="admin-nav nav flex-column nav-pills" id="v-pills-tab">
+            <div class="menu-label">Tổng quan</div>
+            <a href="admin-dashboard.html" class="nav-link">
+              <i class="fa-solid fa-chart-pie me-3 w-15px text-center"></i> Dashboard
+            </a>
+            
+            <div class="menu-label">Lưu hành</div>
+            <a href="reservation.html" class="nav-link">
+              <i class="fa-solid fa-bell me-3 w-15px text-center"></i> Yêu cầu mượn
+            </a>
+            <a href="borrow-book.html" class="nav-link active">
+              <i class="fa-solid fa-right-from-bracket me-3 w-15px text-center"></i> Mượn tài liệu
+            </a>
+            <a href="return-book.html" class="nav-link">
+              <i class="fa-solid fa-right-to-bracket me-3 w-15px text-center"></i> Trả tài liệu
+            </a>
+
+            <div class="menu-label">Danh mục sách</div>
+            <a href="manage-book.html" class="nav-link">
+              <i class="fa-solid fa-book me-3 w-15px text-center"></i> Quản lý Biểu ghi
+            </a>
+            <a href="add-book.html" class="nav-link">
+              <i class="fa-solid fa-plus me-3 w-15px text-center"></i> Nhập sách mới
+            </a>
+
+            <div class="menu-label">Hệ thống</div>
+            <a href="manage-user.html" class="nav-link">
+              <i class="fa-solid fa-users me-3 w-15px text-center"></i> Quản lý Bạn đọc
+            </a>
+            <a href="report.html" class="nav-link">
+              <i class="fa-solid fa-chart-line me-3 w-15px text-center"></i> Báo cáo thống kê
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-9">
+          <div class="row g-4">
+            
+            <div class="col-md-5">
+              
+              <div class="content-card h-100 mb-0">
+                <h4 class="card-title-custom"><i class="fa-solid fa-id-card text-primary me-2"></i>1. Xác thực Bạn đọc</h4>
+                
+                <div class="scan-box active mb-4" id="readerScanBox">
+                  <i class="fa-solid fa-barcode fs-1 text-primary mb-2"></i>
+                  <p class="mb-0 fw-medium">Quét mã vạch trên thẻ sinh viên/bạn đọc</p>
+                  <form onsubmit="scanReader(event)">
+                    <input type="text" id="readerInput" class="form-control scan-input" placeholder="VD: B2012345" autofocus autocomplete="off">
+                  </form>
+                </div>
+
+                <div id="readerInfo" class="d-none">
+                  <div class="reader-info-box mb-3">
+                    <div class="reader-avatar"><i class="fa-solid fa-user"></i></div>
+                    <div>
+                      <h6 class="fw-bold mb-1 text-dark" id="readerName">Nguyễn Văn A</h6>
+                      <div class="small text-muted mb-1">Mã số: <span id="readerId" class="fw-medium text-dark">B2012345</span></div>
+                      <span class="badge bg-success-subtle text-success border border-success-subtle">Thẻ Hợp Lệ</span>
+                    </div>
+                  </div>
+                  
+                  <div class="d-flex justify-content-between text-muted small px-2">
+                    <span>Đang mượn: <strong class="text-dark">2/5 cuốn</strong></span>
+                    <span>Phí phạt nợ: <strong class="text-success">0đ</strong></span>
+                  </div>
+                  <hr>
+                  <button class="btn btn-outline-secondary btn-sm w-100" onclick="resetReader()"><i class="fa-solid fa-rotate-right me-1"></i>Đổi bạn đọc khác</button>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="col-md-7">
+              <div class="content-card h-100 mb-0 d-flex flex-column">
+                
+                <h4 class="card-title-custom"><i class="fa-solid fa-book-barcode text-primary me-2"></i>2. Quét mã tài liệu (Item Barcode)</h4>
+                
+                <div class="scan-box mb-4" id="bookScanBox" style="opacity: 0.5;">
+                  <form onsubmit="scanBook(event)">
+                    <input type="text" id="bookInput" class="form-control scan-input bg-light" placeholder="Nhập/Quét mã vạch tài liệu..." disabled autocomplete="off">
+                  </form>
+                </div>
+
+                <div class="flex-grow-1">
+                  <h6 class="fw-bold text-dark mb-3">Tài liệu chuẩn bị mượn (<span id="bookCount">0</span>)</h6>
+                  <div class="table-responsive" style="max-height: 250px; overflow-y: auto;">
+                    <table class="table table-checkout">
+                      <thead>
+                        <tr>
+                          <th>Mã vạch</th>
+                          <th>Nhan đề tài liệu</th>
+                          <th class="text-end">Xóa</th>
+                        </tr>
+                      </thead>
+                      <tbody id="cartTableBody">
+                        <tr>
+                          <td colspan="3" class="text-center text-muted py-4 font-italic" id="emptyCartMsg">Chưa có tài liệu nào được quét.</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-top">
+                  <button class="btn btn-primary w-100 py-3 fw-bold fs-5 shadow-sm" id="btnComplete" disabled onclick="completeCheckout()">
+                    <i class="fa-solid fa-check-double me-2"></i>Hoàn Tất Cho Mượn
+                  </button>
+                </div>
+
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <h5 class="text-white mb-3"><i class="fa-solid fa-building-columns me-2"></i>Thư Viện Trung Tâm</h5>
+            <p class="small mb-1"><i class="fa-solid fa-location-dot me-2 w-15px"></i> Khu II, ĐH Cần Thơ, Cần Thơ</p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <p class="small text-secondary mt-md-4 pt-md-3">© 2026 Phân hệ Quản trị Thư viện.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast-container">
+      <div id="toast" class="toast align-items-center text-white border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+          <div class="toast-body fw-medium" id="toast-msg"></div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      let scannedBooks = 0;
+
+      function showToast(msg, type = "success") {
+        let toastEl = document.getElementById("toast");
+        let toastMsg = document.getElementById("toast-msg");
+        toastMsg.innerHTML = msg;
+        toastEl.className = `toast align-items-center text-white border-0 bg-${type}`;
+        let bsToast = new bootstrap.Toast(toastEl, { delay: 3000 });
+        bsToast.show();
+      }
+
+      // Giả lập quét thẻ bạn đọc
+      function scanReader(e) {
+        e.preventDefault();
+        let input = document.getElementById('readerInput');
+        if(input.value.trim() === "") return;
+
+        // Cập nhật giao diện
+        document.getElementById('readerId').innerText = input.value.toUpperCase();
+        input.value = "";
+        
+        // Ẩn form quét, hiện info
+        document.getElementById('readerScanBox').classList.add('d-none');
+        document.getElementById('readerInfo').classList.remove('d-none');
+
+        // Kích hoạt ô quét sách
+        let bookScanBox = document.getElementById('bookScanBox');
+        let bookInput = document.getElementById('bookInput');
+        
+        bookScanBox.style.opacity = '1';
+        bookScanBox.classList.add('active');
+        bookInput.disabled = false;
+        bookInput.classList.remove('bg-light');
+        bookInput.focus();
+        
+        showToast("<i class='fa-solid fa-user-check me-2'></i>Xác thực bạn đọc thành công!", "primary");
+      }
+
+      // Đổi thẻ khác
+      function resetReader() {
+        document.getElementById('readerScanBox').classList.remove('d-none');
+        document.getElementById('readerInfo').classList.add('d-none');
+        
+        let bookScanBox = document.getElementById('bookScanBox');
+        let bookInput = document.getElementById('bookInput');
+        bookScanBox.style.opacity = '0.5';
+        bookScanBox.classList.remove('active');
+        bookInput.disabled = true;
+        bookInput.classList.add('bg-light');
+        
+        document.getElementById('readerInput').focus();
+        
+        // Clear giỏ sách
+        document.getElementById('cartTableBody').innerHTML = '<tr><td colspan="3" class="text-center text-muted py-4 font-italic" id="emptyCartMsg">Chưa có tài liệu nào được quét.</td></tr>';
+        scannedBooks = 0;
+        document.getElementById('bookCount').innerText = scannedBooks;
+        document.getElementById('btnComplete').disabled = true;
+      }
+
+      // Giả lập quét mã vạch sách
+      function scanBook(e) {
+        e.preventDefault();
+        let input = document.getElementById('bookInput');
+        let barcode = input.value.trim().toUpperCase();
+        if(barcode === "") return;
+
+        // Xóa dòng "Chưa có tài liệu" nếu là quyển đầu tiên
+        if (scannedBooks === 0) {
+            document.getElementById('cartTableBody').innerHTML = "";
+        }
+
+        // Thêm vào bảng
+        let tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td class="font-monospace fw-bold">${barcode}</td>
+            <td>
+              <div class="fw-medium text-dark">Tài liệu giả lập #${Math.floor(Math.random() * 1000)}</div>
+              <small class="text-muted">Kurose, J.F.</small>
+            </td>
+            <td class="text-end">
+              <button class="btn btn-sm btn-outline-danger" onclick="removeBook(this)"><i class="fa-solid fa-trash"></i></button>
+            </td>
+        `;
+        document.getElementById('cartTableBody').prepend(tr);
+        
+        scannedBooks++;
+        document.getElementById('bookCount').innerText = scannedBooks;
+        document.getElementById('btnComplete').disabled = false;
+        input.value = "";
+        
+        showToast("<i class='fa-solid fa-barcode me-2'></i>Đã thêm tài liệu vào danh sách", "success");
+      }
+
+      // Xóa sách khỏi danh sách quét
+      function removeBook(btn) {
+        btn.closest('tr').remove();
+        scannedBooks--;
+        document.getElementById('bookCount').innerText = scannedBooks;
+        
+        if (scannedBooks === 0) {
+            document.getElementById('cartTableBody').innerHTML = '<tr><td colspan="3" class="text-center text-muted py-4 font-italic" id="emptyCartMsg">Chưa có tài liệu nào được quét.</td></tr>';
+            document.getElementById('btnComplete').disabled = true;
+        }
+      }
+
+      // Hoàn tất cho mượn
+      function completeCheckout() {
+        let btn = document.getElementById('btnComplete');
+        btn.innerHTML = "<i class='fa-solid fa-spinner fa-spin me-2'></i>Đang xử lý...";
+        btn.disabled = true;
+
+        setTimeout(() => {
+            showToast("<i class='fa-solid fa-circle-check me-2'></i>Thủ tục mượn hoàn tất! Đã in biên lai.", "success");
+            setTimeout(() => {
+                resetReader();
+                btn.innerHTML = "<i class='fa-solid fa-check-double me-2'></i>Hoàn Tất Cho Mượn";
+            }, 1500);
+        }, 1000);
+      }
+    </script>
+  </body>
+</html>

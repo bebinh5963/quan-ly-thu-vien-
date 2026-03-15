@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hồ sơ Bạn đọc - Thư Viện Trung Tâm</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background: #f8fafc;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      /* NAVBAR */
+      .navbar { padding: 15px 0; border-bottom: 1px solid #e2e8f0; background: white;}
+      .navbar-brand { font-weight: 700; font-size: 20px; color: #0f172a !important; letter-spacing: -0.5px; }
+      .nav-link { font-weight: 500; color: #475569 !important; font-size: 0.95rem; }
+      .nav-link:hover, .nav-link.active { color: #2563eb !important; }
+
+      /* PROFILE HEADER */
+      .profile-header {
+        background: #1e293b;
+        color: white;
+        padding: 40px 0 60px 0;
+        margin-bottom: -40px;
+      }
+      .avatar-large {
+        width: 100px; height: 100px; border-radius: 50%; border: 4px solid white;
+        background: #e0e7ff; display: flex; align-items: center; justify-content: center;
+        font-size: 2.5rem; color: #3730a3; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      }
+
+      /* SIDEBAR TABS */
+      .profile-container { position: relative; z-index: 10; }
+      .profile-nav {
+        background: white; border-radius: 12px; border: 1px solid #e2e8f0;
+        padding: 15px 0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+      }
+      .profile-nav .nav-link {
+        color: #475569 !important; border-radius: 0; padding: 12px 20px !important;
+        border-left: 3px solid transparent; font-weight: 500; display: flex; align-items: center;
+        text-align: left; width: 100%;
+      }
+      .profile-nav .nav-link:hover { background: #f8fafc; }
+      .profile-nav .nav-link.active {
+        background: #eff6ff; color: #2563eb !important; border-left-color: #2563eb; font-weight: 600;
+      }
+
+      /* CONTENT CARDS */
+      .content-card {
+        background: white; border-radius: 12px; border: 1px solid #e2e8f0;
+        padding: 25px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); margin-bottom: 20px;
+      }
+      .card-title-custom { font-size: 1.15rem; font-weight: 700; color: #0f172a; margin-bottom: 20px; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; }
+
+      /* TABLES & STATS */
+      .custom-table th { background: #f8fafc; color: #64748b; font-size: 0.85rem; text-transform: uppercase; }
+      .book-mini { width: 45px; height: 60px; object-fit: cover; border-radius: 4px; }
+      .stat-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; text-align: center; }
+      
+      /* FINE BANNER */
+      .fine-banner {
+        background: linear-gradient(135deg, #ef4444, #b91c1c); color: white;
+        border-radius: 12px; padding: 25px; margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center;
+      }
+
+      footer { background: #1e293b; color: #cbd5e1; padding: 40px 0; margin-top: auto; }
+      .toast-container { position: fixed; top: 80px; right: 20px; z-index: 1060; }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg bg-white sticky-top shadow-sm">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+          <i class="fa-solid fa-building-columns text-primary me-2 fs-4"></i>
+          <div><div class="lh-1">Thư Viện Trung Tâm</div><div style="font-size: 0.65rem; color: #64748b; font-weight: 500; margin-top: 4px;">HỆ THỐNG TRA CỨU TÀI LIỆU</div></div>
+        </a>
+        <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav me-auto ms-lg-5 gap-2">
+                <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+                <li class="nav-item"><a class="nav-link" href="search-book.html">Tra cứu danh mục</a></li>
+            </ul>
+            <div class="ms-auto fw-semibold text-dark">Xin chào, Nguyễn Văn A</div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="profile-header">
+      <div class="container">
+        <div class="d-flex align-items-center">
+          <div class="avatar-large me-4"><i class="fa-solid fa-user-graduate"></i></div>
+          <div>
+            <h2 class="fw-bold mb-1">Nguyễn Văn A</h2>
+            <p class="mb-0 text-light opacity-75 fs-6">Mã sinh viên: B2012345 | Khoa CNTT</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container profile-container mb-5">
+      <div class="row">
+        
+        <div class="col-lg-3 mb-4">
+          <div class="profile-nav nav flex-column nav-pills" id="v-pills-tab" role="tablist">
+            <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-home" type="button"><i class="fa-solid fa-chart-pie me-3 w-15px"></i>Tổng quan</button>
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-borrowing" type="button"><i class="fa-solid fa-book-open-reader me-3 w-15px"></i>Sách đang mượn <span class="badge bg-primary rounded-pill ms-auto">2</span></button>
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-holds" type="button"><i class="fa-solid fa-bookmark me-3 w-15px"></i>Sách đã đặt <span class="badge bg-warning text-dark rounded-pill ms-auto">1</span></button>
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-fines" type="button"><i class="fa-solid fa-file-invoice-dollar me-3 w-15px"></i>Phí phạt & Nợ</button>
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-history" type="button"><i class="fa-solid fa-clock-rotate-left me-3 w-15px"></i>Lịch sử mượn trả</button>
+            <div class="px-3 my-2"><hr class="opacity-25"></div>
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-settings" type="button"><i class="fa-solid fa-user-gear me-3 w-15px"></i>Cài đặt tài khoản</button>
+            <a href="index.html" class="nav-link text-danger mt-2"><i class="fa-solid fa-arrow-right-from-bracket me-3 w-15px"></i>Đăng xuất</a>
+          </div>
+        </div>
+
+        <div class="col-lg-9">
+          <div class="tab-content">
+            
+            <div class="tab-pane fade show active" id="tab-home">
+              <div class="row g-3 mb-4">
+                <div class="col-md-4"><div class="stat-box"><h3>2</h3><p>Đang mượn</p></div></div>
+                <div class="col-md-4"><div class="stat-box"><h3 class="text-warning">1</h3><p>Yêu cầu đặt</p></div></div>
+                <div class="col-md-4"><div class="stat-box"><h3 class="text-danger">35k</h3><p>Phí phạt nợ</p></div></div>
+              </div>
+              <div class="content-card">
+                <h5 class="card-title-custom">Tài liệu sắp đến hạn</h5>
+                <table class="table align-middle">
+                  <thead><tr><th>Tài liệu</th><th>Hạn trả</th><th class="text-end">Trạng thái</th></tr></thead>
+                  <tbody>
+                    <tr>
+                      <td><div class="fw-bold text-dark">Database System Concepts</div></td>
+                      <td class="text-danger fw-bold">18/03/2026</td>
+                      <td class="text-end"><span class="badge bg-danger-subtle text-danger px-2 py-1">Sắp quá hạn</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="tab-borrowing">
+              <div class="content-card">
+                <h5 class="card-title-custom">Sách đang trong tay bạn (2)</h5>
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle">
+                    <thead><tr><th style="width:50%">Tài liệu</th><th>Hạn trả</th><th class="text-end">Thao tác</th></tr></thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <div class="d-flex align-items-center">
+                            <img src="https://images-na.ssl-images-amazon.com/images/I/81OthjkJBuL.jpg" class="book-mini me-3">
+                            <div><div class="fw-bold text-dark">Database System Concepts</div><small class="text-muted">Barcode: CTU.1005672</small></div>
+                          </div>
+                        </td>
+                        <td class="text-danger fw-bold">18/03/2026</td>
+                        <td class="text-end"><button class="btn btn-sm btn-primary px-3" onclick="showToast('Yêu cầu gia hạn đã gửi!', 'success')">Gia hạn</button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="tab-holds">
+              <div class="content-card">
+                <h5 class="card-title-custom">Sách đang chờ nhận tại quầy</h5>
+                <table class="table align-middle">
+                  <thead><tr><th>Tài liệu</th><th>Trạng thái</th><th class="text-end">Hạn giữ sách</th></tr></thead>
+                  <tbody>
+                    <tr>
+                      <td><div class="fw-bold text-dark">Tactics for TOEIC Listening</div></td>
+                      <td><span class="badge bg-info-subtle text-info-emphasis px-2 py-1">Sẵn sàng nhận</span></td>
+                      <td class="text-end">17:00, 16/03/2026</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="tab-fines">
+              <div class="fine-banner shadow-sm">
+                <div><p class="mb-1 text-white opacity-75 small uppercase">TỔNG NỢ HIỆN TẠI</p><h2 class="fw-bold mb-0">35.000 đ</h2></div>
+                <button class="btn btn-light text-danger fw-bold rounded-pill px-4" onclick="alert('Mở QR thanh toán...')">Thanh toán ngay</button>
+              </div>
+              <div class="content-card">
+                <h5 class="card-title-custom">Chi tiết vi phạm</h5>
+                <table class="table">
+                   <thead><tr><th>Lý do</th><th class="text-end">Số tiền</th></tr></thead>
+                   <tbody>
+                     <tr><td>Trả trễ hạn (7 ngày) - Java căn bản</td><td class="text-end fw-bold">21.000 đ</td></tr>
+                     <tr><td>Làm rách trang sách - Mạng máy tính</td><td class="text-end fw-bold">14.000 đ</td></tr>
+                   </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="tab-history">
+              <div class="content-card">
+                <h5 class="card-title-custom">Nhật ký mượn tài liệu trong quá khứ</h5>
+                <table class="table table-hover align-middle">
+                   <thead><tr><th>Tài liệu</th><th>Ngày mượn</th><th>Ngày trả</th></tr></thead>
+                   <tbody>
+                     <tr><td>Lập trình Python cơ bản</td><td>10/12/2025</td><td>24/12/2025</td></tr>
+                   </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="tab-settings">
+              <div class="content-card">
+                <h5 class="card-title-custom">Thông tin cá nhân</h5>
+                <form onsubmit="event.preventDefault(); showToast('Cập nhật thành công', 'success')">
+                    <div class="row g-3">
+                        <div class="col-md-6"><label class="form-label small fw-bold">Email nhận thông báo</label><input type="email" class="form-control" value="nguyenvana@gmail.com"></div>
+                        <div class="col-md-6"><label class="form-label small fw-bold">Số điện thoại</label><input type="text" class="form-control" value="0912345678"></div>
+                        <div class="col-12 mt-4"><button class="btn btn-primary px-4">Lưu thay đổi</button></div>
+                    </div>
+                </form>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="text-center py-4 text-secondary small"><div class="container">© 2026 Thư Viện Trung Tâm</div></footer>
+    <div class="toast-container"><div id="toast" class="toast align-items-center text-white border-0" role="alert"><div class="d-flex"><div class="toast-body fw-medium" id="toast-msg"></div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div></div></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      function showToast(msg, type = "success") {
+        let toastEl = document.getElementById("toast");
+        document.getElementById("toast-msg").innerHTML = msg;
+        toastEl.className = `toast align-items-center text-white border-0 bg-${type}`;
+        new bootstrap.Toast(toastEl, { delay: 3000 }).show();
+      }
+    </script>
+  </body>
+</html>

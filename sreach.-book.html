@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kết quả tra cứu - Thư Viện Trung Tâm</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background: #f8fafc;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      /* NAVBAR (Dùng chung) */
+      .navbar { padding: 15px 0; border-bottom: 1px solid #e2e8f0; background: white;}
+      .navbar-brand { font-weight: 700; font-size: 20px; color: #0f172a !important; letter-spacing: -0.5px; }
+      .nav-link { font-weight: 500; color: #475569 !important; font-size: 0.95rem; }
+      .nav-link:hover, .nav-link.active { color: #2563eb !important; }
+
+      /* BREADCRUMB BREADCRUMB */
+      .breadcrumb-custom {
+        background: white;
+        padding: 12px 0;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.85rem;
+      }
+      .breadcrumb-custom a { color: #2563eb; text-decoration: none; font-weight: 500; }
+      .breadcrumb-custom span { color: #64748b; margin: 0 8px; }
+
+      /* BỘ LỌC (FILTERS) TRÁI */
+      .filter-sidebar {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        padding: 20px;
+        position: sticky;
+        top: 90px;
+      }
+      .filter-title {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: #1e293b;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 15px;
+        border-bottom: 2px solid #f1f5f9;
+        padding-bottom: 10px;
+      }
+      .form-check-label {
+        font-size: 0.9rem;
+        color: #475569;
+      }
+      .filter-group { margin-bottom: 25px; }
+
+      /* SEARCH BAR TRONG KẾT QUẢ */
+      .search-header-box {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        padding: 20px;
+        margin-bottom: 24px;
+      }
+      .search-input-group {
+        border: 2px solid #2563eb;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .search-input-group select {
+        border: none;
+        border-right: 1px solid #e2e8f0;
+        background: #f8fafc;
+        font-weight: 500;
+        color: #475569;
+      }
+      .search-input-group input { border: none; box-shadow: none !important; }
+      .search-input-group button { border-radius: 0; padding: 10px 24px; }
+
+      /* KẾT QUẢ TÌM KIẾM (LIST VIEW) */
+      .result-card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        transition: all 0.2s;
+        display: flex;
+        padding: 20px;
+        margin-bottom: 16px;
+      }
+      .result-card:hover {
+        border-color: #cbd5e1;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+      }
+      .result-cover {
+        width: 120px;
+        height: 170px;
+        object-fit: cover;
+        border-radius: 6px;
+        box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+        margin-right: 24px;
+        flex-shrink: 0;
+      }
+      .result-title {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #2563eb;
+        margin-bottom: 6px;
+        text-decoration: none;
+      }
+      .result-title:hover { text-decoration: underline; }
+      .result-metadata {
+        font-size: 0.85rem;
+        color: #64748b;
+        margin-bottom: 4px;
+      }
+      .result-metadata strong { color: #334155; }
+      
+      .call-number-badge {
+        font-family: monospace;
+        background: #f1f5f9;
+        color: #0f172a;
+        padding: 4px 8px;
+        border-radius: 4px;
+        border: 1px solid #cbd5e1;
+        font-size: 0.85rem;
+      }
+
+      .result-abstract {
+        font-size: 0.85rem;
+        color: #475569;
+        margin-top: 10px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      /* PHÂN TRANG */
+      .pagination .page-link {
+        color: #475569;
+        border: 1px solid #e2e8f0;
+        margin: 0 3px;
+        border-radius: 6px;
+      }
+      .pagination .page-item.active .page-link {
+        background-color: #2563eb;
+        border-color: #2563eb;
+        color: white;
+      }
+
+      footer { background: #1e293b; color: #cbd5e1; padding: 40px 0; margin-top: auto; }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg sticky-top shadow-sm">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+          <i class="fa-solid fa-building-columns text-primary me-2 fs-4"></i>
+          <div>
+            <div class="lh-1">Thư Viện Trung Tâm</div>
+            <div style="font-size: 0.65rem; color: #64748b; font-weight: 500; letter-spacing: 0.5px; margin-top: 4px;">HỆ THỐNG TRA CỨU TÀI LIỆU (OPAC)</div>
+          </div>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" data-bs-toggle="collapse" data-bs-target="#nav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="nav">
+          <ul class="navbar-nav me-auto ms-lg-5 gap-2">
+            <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+            <li class="nav-item"><a class="nav-link active" href="#">Tra cứu danh mục</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Bộ sưu tập số</a></li>
+          </ul>
+
+          <div id="guestButtons">
+            <button class="btn btn-primary fw-medium px-4 rounded-3" onclick="openLoginModal()">
+              <i class="fa-regular fa-user me-2"></i>Đăng nhập
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="breadcrumb-custom">
+      <div class="container">
+        <a href="index.html"><i class="fa-solid fa-house me-1"></i> Trang chủ</a>
+        <span>/</span>
+        <span class="text-dark fw-medium">Tra cứu tài liệu</span>
+      </div>
+    </div>
+
+    <div class="container my-4">
+      <div class="row">
+        <div class="col-lg-3 mb-4">
+          <div class="filter-sidebar shadow-sm">
+            <div class="filter-group">
+              <h5 class="filter-title">Loại tài liệu</h5>
+              <div class="form-check mb-2">
+                <input class="form-check-input" type="checkbox" id="typeBook" checked>
+                <label class="form-check-label d-flex justify-content-between" for="typeBook">
+                  <span>Sách in</span> <span class="text-muted small">1,245</span>
+                </label>
+              </div>
+              <div class="form-check mb-2">
+                <input class="form-check-input" type="checkbox" id="typeEbook">
+                <label class="form-check-label d-flex justify-content-between" for="typeEbook">
+                  <span>Tài liệu điện tử (PDF)</span> <span class="text-muted small">830</span>
+                </label>
+              </div>
+              <div class="form-check mb-2">
+                <input class="form-check-input" type="checkbox" id="typeThesis">
+                <label class="form-check-label d-flex justify-content-between" for="typeThesis">
+                  <span>Luận văn / Đồ án</span> <span class="text-muted small">450</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <h5 class="filter-title">Ngôn ngữ</h5>
+              <div class="form-check mb-2">
+                <input class="form-check-input" type="checkbox" id="langVi">
+                <label class="form-check-label" for="langVi">Tiếng Việt</label>
+              </div>
+              <div class="form-check mb-2">
+                <input class="form-check-input" type="checkbox" id="langEn" checked>
+                <label class="form-check-label" for="langEn">Tiếng Anh</label>
+              </div>
+            </div>
+
+            <div class="filter-group mb-0">
+              <h5 class="filter-title">Năm xuất bản</h5>
+              <div class="d-flex align-items-center gap-2">
+                <input type="number" class="form-control form-control-sm" placeholder="Từ năm" value="2010">
+                <span>-</span>
+                <input type="number" class="form-control form-control-sm" placeholder="Đến năm" value="2026">
+              </div>
+              <button class="btn btn-outline-secondary btn-sm w-100 mt-3 fw-medium">Áp dụng bộ lọc</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-9">
+          <div class="search-header-box shadow-sm">
+            <form class="d-flex search-input-group mb-3">
+              <select class="form-select w-auto">
+                <option value="all">Mọi trường</option>
+                <option value="title" selected>Nhan đề</option>
+                <option value="author">Tác giả</option>
+                <option value="subject">Chủ đề</option>
+              </select>
+              <input type="text" class="form-control" value="Computer Networking" placeholder="Nhập từ khóa...">
+              <button class="btn btn-primary fw-bold" type="button"><i class="fa fa-search me-1"></i> Tìm</button>
+            </form>
+            
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <span class="text-secondary fw-medium">Tìm thấy <strong class="text-dark">12</strong> kết quả cho <span class="fst-italic text-primary">"Computer Networking"</span></span>
+              
+              <div class="d-flex align-items-center gap-2">
+                <span class="small text-muted text-nowrap">Sắp xếp theo:</span>
+                <select class="form-select form-select-sm shadow-none border-secondary-subtle">
+                  <option>Mức độ liên quan</option>
+                  <option>Năm XB: Mới nhất</option>
+                  <option>Nhan đề: A - Z</option>
+                  <option>Lượt mượn: Cao nhất</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-list">
+            
+            <div class="result-card">
+              <img src="https://images-na.ssl-images-amazon.com/images/I/71HMyqG6MRL.jpg" class="result-cover" alt="Cover">
+              <div class="d-flex flex-column w-100">
+                <div class="d-flex justify-content-between align-items-start mb-1">
+                  <a href="book-detail.html" class="result-title">Computer Networking: A Top-Down Approach (8th Edition)</a>
+                  <span class="badge bg-success-subtle text-success border border-success-subtle ms-2 text-nowrap"><i class="fa-solid fa-check-circle me-1"></i>Có sẵn: 3</span>
+                </div>
+                
+                <div class="row">
+                  <div class="col-md-7">
+                    <div class="result-metadata"><strong>Tác giả:</strong> James F. Kurose, Keith W. Ross</div>
+                    <div class="result-metadata"><strong>Nhà xuất bản:</strong> Pearson, 2021</div>
+                    <div class="result-metadata"><strong>Chủ đề:</strong> Mạng máy tính, Giao thức mạng, Internet</div>
+                  </div>
+                  <div class="col-md-5 text-md-end mt-2 mt-md-0">
+                    <div class="mb-2"><span class="text-muted small me-2">Mã xếp giá:</span> <span class="call-number-badge">004.6 KUR 2021</span></div>
+                    <div class="text-muted small"><i class="fa-solid fa-eye me-1"></i> 2,451 lượt xem | <i class="fa-solid fa-book-bookmark me-1"></i> 184 lượt mượn</div>
+                  </div>
+                </div>
+
+                <div class="result-abstract">
+                  <strong>Tóm tắt:</strong> Cuốn sách trình bày các khái niệm về mạng máy tính theo phương pháp từ trên xuống (top-down), bắt đầu từ tầng ứng dụng xuống tầng vật lý, giúp người đọc dễ dàng tiếp cận với kiến trúc Internet hiện đại. Phiên bản thứ 8 cập nhật thêm về mạng 5G, SDN và bảo mật mạng.
+                </div>
+
+                <div class="mt-auto pt-3 d-flex gap-2">
+                  <button class="btn btn-sm btn-primary fw-medium px-3"><i class="fa-solid fa-hand-holding-hand me-1"></i>Đăng ký mượn</button>
+                  <a href="book-detail.html" class="btn btn-sm btn-outline-secondary fw-medium px-3"><i class="fa-solid fa-circle-info me-1"></i>Chi tiết tài liệu</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="result-card">
+              <div class="bg-light d-flex align-items-center justify-content-center result-cover text-secondary fs-1">
+                <i class="fa-solid fa-file-pdf"></i>
+              </div>
+              <div class="d-flex flex-column w-100">
+                <div class="d-flex justify-content-between align-items-start mb-1">
+                  <a href="#" class="result-title text-dark">Nghiên cứu ứng dụng SDN (Software-Defined Networking) trong mạng doanh nghiệp</a>
+                  <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle ms-2 text-nowrap"><i class="fa-solid fa-download me-1"></i>Tài liệu điện tử</span>
+                </div>
+                
+                <div class="row">
+                  <div class="col-md-7">
+                    <div class="result-metadata"><strong>Tác giả:</strong> Nguyễn Trần Văn B</div>
+                    <div class="result-metadata"><strong>Loại hình:</strong> Luận văn Thạc sĩ Khoa học máy tính</div>
+                    <div class="result-metadata"><strong>Đơn vị cấp bằng:</strong> Trường Đại học Cần Thơ, 2023</div>
+                  </div>
+                  <div class="col-md-5 text-md-end mt-2 mt-md-0">
+                    <div class="mb-2"><span class="text-muted small me-2">Số định danh:</span> <span class="call-number-badge">LV.CS.2023.015</span></div>
+                    <div class="text-muted small"><i class="fa-solid fa-eye me-1"></i> 842 lượt xem | <i class="fa-solid fa-download me-1"></i> 320 lượt tải</div>
+                  </div>
+                </div>
+
+                <div class="result-abstract">
+                  <strong>Tóm tắt:</strong> Luận văn tập trung nghiên cứu kiến trúc mạng điều khiển bằng phần mềm (SDN) và giao thức OpenFlow. Đề xuất mô hình triển khai SDN bằng OpenDaylight kết hợp Mininet nhằm tối ưu hóa việc định tuyến và quản trị bảo mật trong môi trường mạng nội bộ của doanh nghiệp.
+                </div>
+
+                <div class="mt-auto pt-3 d-flex gap-2">
+                  <button class="btn btn-sm btn-success fw-medium px-3"><i class="fa-solid fa-file-pdf me-1"></i>Đọc trực tuyến (PDF)</button>
+                  <button class="btn btn-sm btn-outline-secondary fw-medium px-3"><i class="fa-solid fa-circle-info me-1"></i>Chi tiết luận văn</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <nav aria-label="Page navigation" class="mt-4 mb-5">
+            <ul class="pagination pagination-custom justify-content-center">
+              <li class="page-item disabled"><a class="page-link" href="#" tabindex="-1">Trước</a></li>
+              <li class="page-item active"><a class="page-link" href="#">1</a></li>
+              <li class="page-item"><a class="page-link" href="#">2</a></li>
+              <li class="page-item"><a class="page-link" href="#">3</a></li>
+              <li class="page-item"><a class="page-link" href="#">Tiếp</a></li>
+            </ul>
+          </nav>
+          
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <h5 class="text-white mb-3"><i class="fa-solid fa-building-columns me-2"></i>Thư Viện Trung Tâm</h5>
+            <p class="small mb-1"><i class="fa-solid fa-location-dot me-2 w-15px"></i> Khu II, ĐH Cần Thơ, Đường 3/2, Cần Thơ</p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <p class="small text-secondary mt-md-4 pt-md-3">© 2026 Hệ thống quản lý thư viện trực tuyến.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

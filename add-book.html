@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thêm Biểu ghi mới - Thư Viện Trung Tâm</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background: #f8fafc;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      /* NAVBAR & BREADCRUMB */
+      .navbar { padding: 15px 0; border-bottom: 1px solid #e2e8f0; background: white;}
+      .navbar-brand { font-weight: 700; font-size: 20px; color: #0f172a !important; letter-spacing: -0.5px; }
+      .nav-link { font-weight: 500; color: #475569 !important; font-size: 0.95rem; }
+      .nav-link:hover, .nav-link.active { color: #2563eb !important; }
+
+      .breadcrumb-custom {
+        background: white;
+        padding: 12px 0;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.85rem;
+      }
+      .breadcrumb-custom a { color: #2563eb; text-decoration: none; font-weight: 500; }
+      .breadcrumb-custom span { color: #64748b; margin: 0 8px; }
+
+      /* SIDEBAR ADMIN */
+      .admin-nav {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        padding: 15px 0;
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        position: sticky;
+        top: 90px;
+      }
+      .admin-nav .nav-link {
+        color: #475569 !important;
+        border-radius: 0;
+        padding: 12px 20px !important;
+        border-left: 3px solid transparent;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        transition: all 0.2s;
+      }
+      .admin-nav .nav-link:hover { background: #f8fafc; color: #2563eb !important; }
+      .admin-nav .nav-link.active {
+        background: #eff6ff;
+        color: #2563eb !important;
+        border-left-color: #2563eb;
+        font-weight: 600;
+      }
+      .menu-label {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        color: #94a3b8;
+        font-weight: 700;
+        margin: 15px 0 5px 20px;
+        letter-spacing: 0.5px;
+      }
+
+      /* FORM & CARD */
+      .content-card {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        padding: 30px;
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        margin-bottom: 24px;
+      }
+      .card-title-custom {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      .section-title {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+      }
+      .section-title i { color: #3b82f6; margin-right: 8px; }
+
+      /* FORM INPUTS */
+      .form-label { font-size: 0.85rem; font-weight: 600; color: #475569; margin-bottom: 6px; }
+      .form-control, .form-select { border-color: #cbd5e1; padding: 10px 15px; font-size: 0.95rem; box-shadow: none !important;}
+      .form-control:focus, .form-select:focus { border-color: #2563eb; }
+      
+      /* KHUNG UPLOAD ẢNH */
+      .image-upload-box {
+        border: 2px dashed #cbd5e1;
+        border-radius: 12px;
+        background: #f8fafc;
+        height: 280px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #64748b;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .image-upload-box:hover { border-color: #3b82f6; background: #eff6ff; color: #2563eb; }
+      .image-upload-box i { font-size: 3rem; margin-bottom: 15px; opacity: 0.7; }
+
+      /* REQUIRED ASTERISK */
+      .text-danger.required { font-weight: bold; margin-left: 3px; }
+
+      footer { background: #1e293b; color: #cbd5e1; padding: 40px 0; margin-top: auto; }
+      .toast-container { position: fixed; top: 80px; right: 20px; z-index: 1060; }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg sticky-top shadow-sm">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+          <i class="fa-solid fa-building-columns text-primary me-2 fs-4"></i>
+          <div>
+            <div class="lh-1">Thư Viện Trung Tâm</div>
+            <div style="font-size: 0.65rem; color: #64748b; font-weight: 500; letter-spacing: 0.5px; margin-top: 4px;">PHÂN HỆ QUẢN TRỊ (ADMIN)</div>
+          </div>
+        </a>
+
+        <div class="collapse navbar-collapse" id="nav">
+          <div class="dropdown ms-auto mt-3 mt-lg-0">
+            <button class="btn btn-light dropdown-toggle rounded-3 px-3 border shadow-sm fw-medium d-flex align-items-center" data-bs-toggle="dropdown">
+              <img src="https://ui-avatars.com/api/?name=Thủ+Thư&background=e0e7ff&color=3730a3" class="rounded-circle me-2" width="24" height="24" alt="Avatar" />
+              Thủ thư Lầu 2
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2 rounded-3">
+              <li><a class="dropdown-item py-2" href="admin-dashboard.html"><i class="fa-solid fa-gauge me-2 text-muted"></i>Bảng điều khiển</a></li>
+              <li><hr class="dropdown-divider" /></li>
+              <li><a class="dropdown-item py-2 text-danger" href="index.html"><i class="fa-solid fa-arrow-right-from-bracket me-2"></i>Đăng xuất</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="breadcrumb-custom mb-4">
+      <div class="container">
+        <a href="admin-dashboard.html"><i class="fa-solid fa-gauge me-1"></i> Quản trị</a>
+        <span>/</span>
+        <a href="manage-book.html">Quản lý biểu ghi</a>
+        <span>/</span>
+        <span class="text-dark fw-medium">Thêm tài liệu mới</span>
+      </div>
+    </div>
+
+    <div class="container mb-5">
+      <div class="row">
+        
+        <div class="col-lg-3 mb-4">
+          <div class="admin-nav nav flex-column nav-pills" id="v-pills-tab">
+            <div class="menu-label">Tổng quan</div>
+            <a href="admin-dashboard.html" class="nav-link">
+              <i class="fa-solid fa-chart-pie me-3 w-15px text-center"></i> Dashboard
+            </a>
+            
+            <div class="menu-label">Lưu hành</div>
+            <a href="reservation.html" class="nav-link">
+              <i class="fa-solid fa-bell me-3 w-15px text-center"></i> Yêu cầu mượn
+            </a>
+            <a href="borrow-book.html" class="nav-link">
+              <i class="fa-solid fa-right-from-bracket me-3 w-15px text-center"></i> Mượn tài liệu
+            </a>
+            <a href="return-book.html" class="nav-link">
+              <i class="fa-solid fa-right-to-bracket me-3 w-15px text-center"></i> Trả tài liệu
+            </a>
+
+            <div class="menu-label">Danh mục sách</div>
+            <a href="manage-book.html" class="nav-link">
+              <i class="fa-solid fa-book me-3 w-15px text-center"></i> Quản lý Biểu ghi
+            </a>
+            <a href="add-book.html" class="nav-link active">
+              <i class="fa-solid fa-plus me-3 w-15px text-center"></i> Nhập sách mới
+            </a>
+
+            <div class="menu-label">Hệ thống</div>
+            <a href="manage-user.html" class="nav-link">
+              <i class="fa-solid fa-users me-3 w-15px text-center"></i> Quản lý Bạn đọc
+            </a>
+            <a href="report.html" class="nav-link">
+              <i class="fa-solid fa-chart-line me-3 w-15px text-center"></i> Báo cáo thống kê
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-9">
+          <form onsubmit="saveBook(event)">
+            <div class="content-card">
+              
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3 class="card-title-custom mb-0 border-0"><i class="fa-solid fa-folder-plus text-primary me-2"></i>Biên mục Tài liệu mới</h3>
+                <div>
+                  <a href="manage-book.html" class="btn btn-light border fw-medium me-2">Hủy bỏ</a>
+                  <button type="submit" class="btn btn-primary fw-medium px-4"><i class="fa-solid fa-floppy-disk me-2"></i>Lưu biểu ghi</button>
+                </div>
+              </div>
+
+              <div class="row g-4">
+                <div class="col-md-4">
+                  <h5 class="section-title"><i class="fa-solid fa-image"></i> Ảnh bìa</h5>
+                  <div class="image-upload-box" onclick="document.getElementById('coverInput').click()">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <span class="fw-medium text-dark mb-1">Kéo thả ảnh vào đây</span>
+                    <span class="small">hoặc bấm để chọn file (JPG, PNG)</span>
+                  </div>
+                  <input type="file" id="coverInput" class="d-none" accept="image/png, image/jpeg">
+                  
+                  <div class="mt-4">
+                    <label class="form-label">Loại tài liệu <span class="text-danger required">*</span></label>
+                    <select class="form-select mb-3" required>
+                      <option value="book" selected>Sách in (Book)</option>
+                      <option value="ebook">Tài liệu số (Ebook/PDF)</option>
+                      <option value="thesis">Luận văn / Đồ án</option>
+                      <option value="journal">Tạp chí / Báo cáo</option>
+                    </select>
+
+                    <label class="form-label">Ngôn ngữ <span class="text-danger required">*</span></label>
+                    <select class="form-select" required>
+                      <option value="vi">Tiếng Việt</option>
+                      <option value="en" selected>Tiếng Anh</option>
+                      <option value="fr">Tiếng Pháp</option>
+                      <option value="zh">Tiếng Trung</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="col-md-8">
+                  <h5 class="section-title"><i class="fa-solid fa-circle-info"></i> Thông tin Thư mục (Bibliographic Info)</h5>
+                  
+                  <div class="mb-3">
+                    <label class="form-label">Nhan đề chính (Title) <span class="text-danger required">*</span></label>
+                    <input type="text" class="form-control" placeholder="Nhập tên sách / tài liệu..." required autofocus>
+                  </div>
+
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                      <label class="form-label">Tác giả (Author) <span class="text-danger required">*</span></label>
+                      <input type="text" class="form-control" placeholder="Tác giả chính..." required>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Tác giả phụ (Co-author)</label>
+                      <input type="text" class="form-control" placeholder="Dịch giả, đồng tác giả...">
+                    </div>
+                  </div>
+
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                      <label class="form-label">Nhà xuất bản (Publisher)</label>
+                      <input type="text" class="form-control" placeholder="Tên nhà xuất bản...">
+                    </div>
+                    <div class="col-md-3">
+                      <label class="form-label">Năm XB <span class="text-danger required">*</span></label>
+                      <input type="number" class="form-control" placeholder="VD: 2023" required>
+                    </div>
+                    <div class="col-md-3">
+                      <label class="form-label">Lần tái bản</label>
+                      <input type="text" class="form-control" placeholder="VD: Lần 2">
+                    </div>
+                  </div>
+
+                  <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                      <label class="form-label">Mã ISBN / ISSN <span class="text-danger required">*</span></label>
+                      <input type="text" class="form-control" placeholder="Nhập mã chuẩn quốc tế..." required>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Mô tả vật lý (Số trang)</label>
+                      <input type="text" class="form-control" placeholder="VD: 450 trang, 24cm">
+                    </div>
+                  </div>
+
+                  <h5 class="section-title border-top pt-4 mt-2"><i class="fa-solid fa-tags"></i> Phân loại & Lưu trữ (Classification)</h5>
+                  
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                      <label class="form-label">Ký hiệu phân loại (DDC / Call Number) <span class="text-danger required">*</span></label>
+                      <input type="text" class="form-control font-monospace" placeholder="VD: 004.6 KUR 2021" required>
+                      <div class="form-text small">Mã dùng để xếp sách lên kệ.</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Từ khóa Chủ đề (Subjects)</label>
+                      <input type="text" class="form-control" placeholder="VD: Mạng máy tính, CNTT, Internet (cách nhau dấu phẩy)">
+                    </div>
+                  </div>
+
+                  <div class="mb-4">
+                    <label class="form-label">Tóm tắt nội dung (Abstract / Summary)</label>
+                    <textarea class="form-control" rows="4" placeholder="Nhập tóm tắt để hiển thị trên hệ thống OPAC..."></textarea>
+                  </div>
+
+                  <div class="bg-light p-3 rounded-3 border">
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" id="showOpac" checked>
+                      <label class="form-check-label fw-medium text-dark" for="showOpac">Hiển thị biểu ghi này trên cổng tra cứu OPAC (Công khai)</label>
+                    </div>
+                    <div class="form-text small mt-1">Nếu tắt, biểu ghi này chỉ có Thủ thư mới nhìn thấy. Sau khi Lưu biểu ghi, bạn có thể tiếp tục thêm Mã vạch (Barcode) cho từng bản in vật lý.</div>
+                  </div>
+
+                </div>
+              </div>
+              
+              <div class="d-flex justify-content-end mt-4 border-top pt-4">
+                <a href="manage-book.html" class="btn btn-light border fw-medium me-3 px-4">Hủy bỏ</a>
+                <button type="submit" class="btn btn-primary fw-bold px-5"><i class="fa-solid fa-floppy-disk me-2"></i>Lưu biểu ghi và Tiếp tục</button>
+              </div>
+
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <h5 class="text-white mb-3"><i class="fa-solid fa-building-columns me-2"></i>Thư Viện Trung Tâm</h5>
+            <p class="small mb-1"><i class="fa-solid fa-location-dot me-2 w-15px"></i> Khu II, ĐH Cần Thơ, Đường 3/2, Cần Thơ</p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <p class="small text-secondary mt-md-4 pt-md-3">© 2026 Phân hệ Quản trị Thư viện.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast-container">
+      <div id="toast" class="toast align-items-center text-white border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+          <div class="toast-body fw-medium" id="toast-msg"></div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      function showToast(msg, type = "success") {
+        let toastEl = document.getElementById("toast");
+        let toastMsg = document.getElementById("toast-msg");
+        toastMsg.innerHTML = msg;
+        toastEl.className = `toast align-items-center text-white border-0 bg-${type}`;
+        if (type === "warning") toastEl.classList.replace("text-white", "text-dark");
+        let bsToast = new bootstrap.Toast(toastEl, { delay: 3000 });
+        bsToast.show();
+      }
+
+      function saveBook(e) {
+        e.preventDefault(); // Ngăn form submit reload trang
+        
+        // Hiện thông báo đang lưu
+        let btn = e.target.querySelector('button[type="submit"]');
+        let originalText = btn.innerHTML;
+        btn.innerHTML = "<i class='fa-solid fa-spinner fa-spin me-2'></i>Đang lưu...";
+        btn.disabled = true;
+
+        // Giả lập delay lưu vào database
+        setTimeout(() => {
+            showToast("<i class='fa-solid fa-circle-check me-2'></i>Đã lưu Biểu ghi thành công! Chuyển hướng về trang Quản lý...", "success");
+            
+            // Chuyển hướng sau 2 giây
+            setTimeout(() => {
+                window.location.href = "manage-book.html";
+            }, 1500);
+        }, 1000);
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Báo cáo & Thống kê - Thư Viện Trung Tâm</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background: #f8fafc;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      /* NAVBAR & BREADCRUMB */
+      .navbar { padding: 15px 0; border-bottom: 1px solid #e2e8f0; background: white;}
+      .navbar-brand { font-weight: 700; font-size: 20px; color: #0f172a !important; letter-spacing: -0.5px; }
+      .nav-link { font-weight: 500; color: #475569 !important; font-size: 0.95rem; }
+      .nav-link:hover, .nav-link.active { color: #2563eb !important; }
+
+      .breadcrumb-custom {
+        background: white;
+        padding: 12px 0;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.85rem;
+      }
+      .breadcrumb-custom a { color: #2563eb; text-decoration: none; font-weight: 500; }
+      .breadcrumb-custom span { color: #64748b; margin: 0 8px; }
+
+      /* SIDEBAR ADMIN */
+      .admin-nav {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        padding: 15px 0;
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        position: sticky;
+        top: 90px;
+      }
+      .admin-nav .nav-link {
+        color: #475569 !important;
+        border-radius: 0;
+        padding: 12px 20px !important;
+        border-left: 3px solid transparent;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        transition: all 0.2s;
+      }
+      .admin-nav .nav-link:hover { background: #f8fafc; color: #2563eb !important; }
+      .admin-nav .nav-link.active { background: #eff6ff; color: #2563eb !important; border-left-color: #2563eb; font-weight: 600; }
+      .menu-label { font-size: 0.75rem; text-transform: uppercase; color: #94a3b8; font-weight: 700; margin: 15px 0 5px 20px; }
+
+      /* CONTENT CARDS */
+      .content-card {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        padding: 25px;
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        margin-bottom: 24px;
+      }
+      .card-title-custom {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      /* STAT BOXES */
+      .stat-mini {
+        padding: 20px;
+        border-radius: 10px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        text-align: center;
+      }
+      .stat-mini h4 { font-size: 1.75rem; font-weight: 700; margin-bottom: 5px; }
+      .stat-mini p { color: #64748b; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; margin: 0; }
+
+      /* GIẢ LẬP BIỂU ĐỒ (CHART SIMULATION) */
+      .chart-bar {
+        height: 200px;
+        display: flex;
+        align-items: flex-end;
+        gap: 15px;
+        padding: 10px 0;
+        border-bottom: 2px solid #e2e8f0;
+      }
+      .bar-item {
+        flex: 1;
+        background: #3b82f6;
+        border-radius: 4px 4px 0 0;
+        position: relative;
+        transition: height 0.5s ease;
+      }
+      .bar-item:hover { background: #2563eb; }
+      .bar-label {
+        position: absolute;
+        bottom: -30px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 0.75rem;
+        color: #64748b;
+        white-space: nowrap;
+      }
+      .bar-value {
+        position: absolute;
+        top: -25px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #0f172a;
+      }
+
+      /* TABLE XẾP HẠNG */
+      .table-rank th { background: #f8fafc; font-size: 0.8rem; text-transform: uppercase; color: #64748b; }
+      .table-rank td { vertical-align: middle; padding: 12px 15px; }
+      .rank-number {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.85rem;
+      }
+      .top-1 { background: #fef3c7; color: #92400e; }
+      .top-2 { background: #f1f5f9; color: #475569; }
+      .top-3 { background: #ffedd5; color: #9a3412; }
+
+      footer { background: #1e293b; color: #cbd5e1; padding: 40px 0; margin-top: auto; }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg sticky-top shadow-sm">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+          <i class="fa-solid fa-building-columns text-primary me-2 fs-4"></i>
+          <div>
+            <div class="lh-1">Thư Viện Trung Tâm</div>
+            <div style="font-size: 0.65rem; color: #64748b; font-weight: 500; letter-spacing: 0.5px; margin-top: 4px;">PHÂN HỆ QUẢN TRỊ (ADMIN)</div>
+          </div>
+        </a>
+        <div class="collapse navbar-collapse" id="nav">
+          <div class="dropdown ms-auto mt-3 mt-lg-0">
+            <button class="btn btn-light dropdown-toggle rounded-3 px-3 border shadow-sm fw-medium d-flex align-items-center" data-bs-toggle="dropdown">
+              <img src="https://ui-avatars.com/api/?name=Thủ+Thư&background=e0e7ff&color=3730a3" class="rounded-circle me-2" width="24" height="24" alt="Avatar" />
+              Thủ thư Lầu 2
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2 rounded-3">
+              <li><a class="dropdown-item py-2" href="admin-dashboard.html"><i class="fa-solid fa-gauge me-2 text-muted"></i>Bảng điều khiển</a></li>
+              <li><hr class="dropdown-divider" /></li>
+              <li><a class="dropdown-item py-2 text-danger" href="index.html"><i class="fa-solid fa-arrow-right-from-bracket me-2"></i>Đăng xuất</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="breadcrumb-custom mb-4">
+      <div class="container">
+        <a href="admin-dashboard.html"><i class="fa-solid fa-gauge me-1"></i> Quản trị</a>
+        <span>/</span>
+        <span class="text-dark fw-medium">Báo cáo & Thống kê</span>
+      </div>
+    </div>
+
+    <div class="container mb-5">
+      <div class="row">
+        <div class="col-lg-3 mb-4">
+          <div class="admin-nav nav flex-column nav-pills">
+            <div class="menu-label">Tổng quan</div>
+            <a href="admin-dashboard.html" class="nav-link"><i class="fa-solid fa-chart-pie me-3 w-15px text-center"></i> Dashboard</a>
+            <div class="menu-label">Lưu hành</div>
+            <a href="reservation.html" class="nav-link"><i class="fa-solid fa-bell me-3 w-15px text-center"></i> Yêu cầu mượn</a>
+            <a href="borrow-book.html" class="nav-link"><i class="fa-solid fa-right-from-bracket me-3 w-15px text-center"></i> Mượn tài liệu</a>
+            <a href="return-book.html" class="nav-link"><i class="fa-solid fa-right-to-bracket me-3 w-15px text-center"></i> Trả tài liệu</a>
+            <div class="menu-label">Danh mục sách</div>
+            <a href="manage-book.html" class="nav-link"><i class="fa-solid fa-book me-3 w-15px text-center"></i> Quản lý Biểu ghi</a>
+            <div class="menu-label">Hệ thống</div>
+            <a href="manage-user.html" class="nav-link"><i class="fa-solid fa-users me-3 w-15px text-center"></i> Quản lý Bạn đọc</a>
+            <a href="report.html" class="nav-link active"><i class="fa-solid fa-chart-line me-3 w-15px text-center"></i> Báo cáo thống kê</a>
+          </div>
+        </div>
+
+        <div class="col-lg-9">
+          <div class="content-card">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <h4 class="card-title-custom mb-0 border-0">Thống kê hoạt động</h4>
+                <div class="d-flex gap-2">
+                    <select class="form-select form-select-sm shadow-none w-auto">
+                        <option>Tháng này (Tháng 3/2026)</option>
+                        <option>Tháng trước</option>
+                        <option>Quý 1/2026</option>
+                        <option>Cả năm 2026</option>
+                    </select>
+                    <button class="btn btn-primary btn-sm px-3 fw-medium"><i class="fa-solid fa-file-export me-2"></i>Xuất báo cáo</button>
+                </div>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-4">
+            <div class="col-md-3">
+              <div class="stat-mini">
+                <h4 class="text-primary">1,248</h4>
+                <p>Lượt mượn mới</p>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="stat-mini">
+                <h4 class="text-success">1,105</h4>
+                <p>Lượt đã trả</p>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="stat-mini">
+                <h4 class="text-warning">143</h4>
+                <p>Đang quá hạn</p>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="stat-mini">
+                <h4 class="text-danger">5.2tr</h4>
+                <p>Tiền phạt (VNĐ)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-card">
+            <h5 class="card-title-custom border-0">Xu hướng mượn tài liệu theo tuần</h5>
+            <div class="chart-bar mb-5">
+              <div class="bar-item" style="height: 40%;"><span class="bar-value">120</span><span class="bar-label">Tuần 1</span></div>
+              <div class="bar-item" style="height: 65%;"><span class="bar-value">210</span><span class="bar-label">Tuần 2</span></div>
+              <div class="bar-item" style="height: 85%;"><span class="bar-value">340</span><span class="bar-label">Tuần 3</span></div>
+              <div class="bar-item" style="height: 50%;"><span class="bar-value">180</span><span class="bar-label">Tuần 4</span></div>
+              <div class="bar-item" style="height: 95%; background: #2563eb;"><span class="bar-value">412</span><span class="bar-label">Tuần 5</span></div>
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="content-card h-100 mb-0">
+                <h5 class="card-title-custom border-0"><i class="fa-solid fa-trophy text-warning me-2"></i>Sách mượn nhiều nhất</h5>
+                <div class="table-responsive">
+                  <table class="table table-rank mb-0">
+                    <tbody>
+                      <tr>
+                        <td><div class="rank-number top-1">1</div></td>
+                        <td>
+                          <div class="fw-bold text-dark small">Computer Networking</div>
+                          <div class="text-muted" style="font-size: 11px;">84 lượt mượn</div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><div class="rank-number top-2">2</div></td>
+                        <td>
+                          <div class="fw-bold text-dark small">Database System Concepts</div>
+                          <div class="text-muted" style="font-size: 11px;">62 lượt mượn</div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><div class="rank-number top-3">3</div></td>
+                        <td>
+                          <div class="fw-bold text-dark small">Tactics for TOEIC</div>
+                          <div class="text-muted" style="font-size: 11px;">55 lượt mượn</div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="content-card h-100 mb-0">
+                <h5 class="card-title-custom border-0"><i class="fa-solid fa-pie-chart text-info me-2"></i>Cơ cấu kho tài liệu</h5>
+                <div class="py-2">
+                    <div class="d-flex justify-content-between mb-1 small"><span class="fw-medium">Sách chuyên ngành</span><span>70%</span></div>
+                    <div class="progress mb-3" style="height: 8px;"><div class="progress-bar bg-primary" style="width: 70%"></div></div>
+                    
+                    <div class="d-flex justify-content-between mb-1 small"><span class="fw-medium">Luận văn / Đồ án</span><span>20%</span></div>
+                    <div class="progress mb-3" style="height: 8px;"><div class="progress-bar bg-info" style="width: 20%"></div></div>
+                    
+                    <div class="d-flex justify-content-between mb-1 small"><span class="fw-medium">Tạp chí / Báo cáo</span><span>10%</span></div>
+                    <div class="progress mb-3" style="height: 8px;"><div class="progress-bar bg-warning" style="width: 10%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <h5 class="text-white mb-3"><i class="fa-solid fa-building-columns me-2"></i>Thư Viện Trung Tâm</h5>
+            <p class="small mb-1"><i class="fa-solid fa-location-dot me-2 w-15px"></i> Khu II, ĐH Cần Thơ, Cần Thơ</p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <p class="small text-secondary mt-md-4 pt-md-3">© 2026 Phân hệ Quản trị Thư viện.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
